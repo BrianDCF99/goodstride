@@ -1,8 +1,10 @@
 .next
+dist
 node_modules
 .env
 .env.local
 data/waitlist.ndjson
 data/waitlist.csv
 *.log
+*.tsbuildinfo
 .DS_Store
