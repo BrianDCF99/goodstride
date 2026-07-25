@@ -11,6 +11,10 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+## Production build
+
+`npm run build` creates a Sites-compatible Vinext bundle in `dist/`, including the runtime entrypoint and hosting metadata.
+
 ## Waitlist storage
 
 Set `WAITLIST_WEBHOOK_URL` to a durable automation or database webhook before opening the site publicly. If the destination requires bearer authentication, also set `WAITLIST_WEBHOOK_TOKEN`. The server sends this JSON contract:
