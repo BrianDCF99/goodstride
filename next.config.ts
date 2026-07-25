@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  distDir: "dist",
   turbopack: {
     root: process.cwd(),
   },

@@ -2,13 +2,14 @@
   "name": "goodstride-waitlist",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "postbuild": "node scripts/prepare-sites.mjs",
+    "start": "vinext start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "export:waitlist": "node scripts/export-waitlist.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.0.0",
@@ -19,8 +20,13 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.4",
+    "@vitejs/plugin-rsc": "^0.5.30",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.0.0",
-    "typescript": "^5.9.0"
+    "react-server-dom-webpack": "^19.2.8",
+    "typescript": "^5.9.0",
+    "vinext": "^1.0.0-beta.4",
+    "vite": "^8.1.5"
   }
 }

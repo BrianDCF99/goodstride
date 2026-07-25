@@ -13,13 +13,7 @@ Open `http://localhost:3000`.
 
 ## Waitlist storage
 
-By default, signups are stored in `data/waitlist.ndjson`. Export them to CSV with:
-
-```bash
-npm run export:waitlist
-```
-
-For production, set `WAITLIST_WEBHOOK_URL` to a durable automation or database webhook. If the destination requires bearer authentication, also set `WAITLIST_WEBHOOK_TOKEN`. The server sends this JSON contract:
+Set `WAITLIST_WEBHOOK_URL` to a durable automation or database webhook before opening the site publicly. If the destination requires bearer authentication, also set `WAITLIST_WEBHOOK_TOKEN`. The server sends this JSON contract:
 
 ```json
 {
@@ -30,7 +24,7 @@ For production, set `WAITLIST_WEBHOOK_URL` to a durable automation or database w
 }
 ```
 
-The webhook must respond with an HTTP `2xx` status. Without a webhook, the app uses its local file store.
+The webhook must respond with an HTTP `2xx` status. Without a webhook, the form returns an honest “opening shortly” message and never displays a fake success.
 
 ## Image assets
 

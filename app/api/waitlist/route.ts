@@ -1,5 +1,3 @@
-import { appendFile, mkdir, readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { cities } from "../../content";
 
@@ -16,32 +14,6 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function safeText(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
-}
-
-async function storeLocally(signup: Signup) {
-  const dataDir = path.join(process.cwd(), "data");
-  const storagePath = path.join(dataDir, "waitlist.ndjson");
-  await mkdir(path.dirname(storagePath), { recursive: true });
-
-  try {
-    const existing = await readFile(storagePath, "utf8");
-    const duplicate = existing
-      .split("\n")
-      .filter(Boolean)
-      .some((line) => {
-        try {
-          return (JSON.parse(line) as Signup).email === signup.email;
-        } catch {
-          return false;
-        }
-      });
-    if (duplicate) return "duplicate";
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-  }
-
-  await appendFile(storagePath, `${JSON.stringify(signup)}\n`, { encoding: "utf8", flag: "a" });
-  return "created";
 }
 
 async function sendToWebhook(signup: Signup) {
@@ -91,10 +63,17 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    const result = (await sendToWebhook(signup)) ?? (await storeLocally(signup));
+    const result = await sendToWebhook(signup);
+
+    if (!result) {
+      return NextResponse.json(
+        { message: "The founding pack list is opening shortly. Please check back soon." },
+        { status: 503 },
+      );
+    }
 
     return NextResponse.json({
-      message: result === "duplicate" ? "You’re already on our list." : "Your spot is saved.",
+      message: "Your spot is saved.",
     });
   } catch {
     return NextResponse.json(
