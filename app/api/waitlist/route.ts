@@ -1,14 +1,8 @@
 import { NextResponse } from "next/server";
+import { storeWaitlistSignup } from "../../../lib/waitlist/store";
 import { cities } from "../../content";
 
 export const runtime = "nodejs";
-
-type Signup = {
-  email: string;
-  city: string;
-  dogName: string;
-  createdAt: string;
-};
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -16,68 +10,101 @@ function safeText(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-async function sendToWebhook(signup: Signup) {
-  const webhook = process.env.WAITLIST_WEBHOOK_URL;
-  if (!webhook) return null;
-
-  const response = await fetch(webhook, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(process.env.WAITLIST_WEBHOOK_TOKEN
-        ? { Authorization: `Bearer ${process.env.WAITLIST_WEBHOOK_TOKEN}` }
-        : {}),
-    },
-    body: JSON.stringify(signup),
-    signal: AbortSignal.timeout(8000),
-  });
-
-  if (!response.ok) throw new Error("Webhook rejected signup");
-  return "created";
-}
-
 export async function POST(request: Request) {
+  const requestId = crypto.randomUUID();
+  let body: Record<string, unknown>;
+
   try {
-    const body = (await request.json()) as Record<string, unknown>;
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json(
+      {
+        code: "INVALID_JSON",
+        message: "We couldn’t process that request. Please try again.",
+        requestId,
+      },
+      { status: 400 },
+    );
+  }
+
+  try {
     const email = safeText(body.email, 254).toLowerCase();
     const city = safeText(body.city, 80);
     const dogName = safeText(body.dogName, 60);
     const company = safeText(body.company, 100);
 
     if (company) {
-      return NextResponse.json({ message: "You’re in the founding pack." });
+      return NextResponse.json({
+        code: "WAITLIST_SIGNUP_SAVED",
+        message: "You’re in the founding pack.",
+        requestId,
+      });
     }
 
     if (!emailPattern.test(email)) {
-      return NextResponse.json({ message: "Please enter a valid email address." }, { status: 400 });
+      return NextResponse.json(
+        {
+          code: "INVALID_EMAIL",
+          message: "Please enter a valid email address.",
+          requestId,
+        },
+        { status: 400 },
+      );
     }
 
     if (!cities.includes(city as (typeof cities)[number])) {
-      return NextResponse.json({ message: "Please choose a city." }, { status: 400 });
+      return NextResponse.json(
+        {
+          code: "INVALID_CITY",
+          message: "Please choose a city.",
+          requestId,
+        },
+        { status: 400 },
+      );
     }
 
-    const signup: Signup = {
+    const result = await storeWaitlistSignup({
       email,
       city,
       dogName,
-      createdAt: new Date().toISOString(),
-    };
+    });
 
-    const result = await sendToWebhook(signup);
-
-    if (!result) {
+    if (result.status === "not_configured") {
       return NextResponse.json(
-        { message: "The founding pack list is opening shortly. Please check back soon." },
+        {
+          code: "WAITLIST_NOT_CONFIGURED",
+          message: "The founding pack list is opening shortly. Please check back soon.",
+          requestId,
+        },
+        { status: 503 },
+      );
+    }
+
+    if (result.status === "failed") {
+      console.error("waitlist_signup_failed", { requestId });
+      return NextResponse.json(
+        {
+          code: "WAITLIST_UNAVAILABLE",
+          message: "We couldn’t save your spot just yet. Please try again in a moment.",
+          requestId,
+        },
         { status: 503 },
       );
     }
 
     return NextResponse.json({
+      code: "WAITLIST_SIGNUP_SAVED",
       message: "Your spot is saved.",
+      requestId,
     });
   } catch {
+    console.error("waitlist_request_failed", { requestId });
     return NextResponse.json(
-      { message: "We couldn’t save your spot just yet. Please try again in a moment." },
+      {
+        code: "WAITLIST_INVALID_REQUEST",
+        message: "We couldn’t process that request. Please try again.",
+        requestId,
+      },
       { status: 500 },
     );
   }

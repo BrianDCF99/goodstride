@@ -17,18 +17,25 @@ Open `http://localhost:3000`.
 
 ## Waitlist storage
 
-Set `WAITLIST_WEBHOOK_URL` to a durable automation or database webhook before opening the site publicly. If the destination requires bearer authentication, also set `WAITLIST_WEBHOOK_TOKEN`. The server sends this JSON contract:
+The waitlist is backed by Supabase and uses a server-only service-role key. Browser code never receives database credentials.
 
-```json
-{
-  "email": "person@example.com",
-  "city": "Toronto",
-  "dogName": "Moose",
-  "createdAt": "2026-07-25T12:00:00.000Z"
-}
+1. Create a Supabase project.
+2. Open Supabase’s SQL editor and run:
+
+   `supabase/migrations/20260725000000_create_waitlist_signups.sql`
+
+3. Copy `.env.example` to `.env` if needed, then fill in:
+
+```dotenv
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ```
 
-The webhook must respond with an HTTP `2xx` status. Without a webhook, the form returns an honest “opening shortly” message and never displays a fake success.
+4. Restart the development server after changing environment variables.
+
+Signups appear in `public.waitlist_signups`. The `public.waitlist_interest_by_city` view summarizes demand by city. Repeated submissions with the same normalized email do not create duplicate rows.
+
+For Sites production, set the same two variables in the site’s runtime environment and deploy a saved version. Never use a `NEXT_PUBLIC_` prefix for the service-role key.
 
 ## Image assets
 
