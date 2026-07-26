@@ -681,6 +681,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (min-width: 1600px) {
+  .research-card > span { font-size: 13px; }
   .research-card h3 { font-size: 58px; }
   .research-card p { font-size: 18px; }
 }
