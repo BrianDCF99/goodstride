@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { benefits, steps } from "./content";
+import { benefits, immediateBenefits, researchFindings } from "./content";
 import { WaitlistForm } from "./WaitlistForm";
 
 function Logo() {
@@ -22,6 +22,15 @@ export default function Home() {
 
       <section className="hero" aria-labelledby="hero-title">
         <Image
+          className="hero-image-backdrop"
+          src="/images/goodstride-hero.webp"
+          fill
+          sizes="100vw"
+          priority
+          alt=""
+          aria-hidden="true"
+        />
+        <Image
           className="hero-image"
           src="/images/goodstride-hero.webp"
           fill
@@ -40,7 +49,9 @@ export default function Home() {
       <section className="benefits section-pad" aria-labelledby="benefits-title">
         <div className="benefits-intro">
           <h2 id="benefits-title">Because every dog needs<br /><em>room to move.</em></h2>
-          <p>Rainy week. Busy day. Sore human knees. Life gets in the way. We bring a safe, positive walk to the dogs who need more of it — with patience in every step.</p>
+          <ul className="immediate-benefits">
+            {immediateBenefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
+          </ul>
         </div>
         <div className="benefit-grid">
           {benefits.map((benefit) => (
@@ -89,18 +100,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="how section-pad" aria-labelledby="how-title">
-        <div className="how-title">
-          <span className="eyebrow light"><span /> A very good visit</span>
-          <h2 id="how-title">Doorstep to<br /><em>dog-tired happy.</em></h2>
+      <section className="research section-pad" aria-labelledby="research-title">
+        <div className="research-intro">
+          <span className="eyebrow light"><span /> Follow the evidence</span>
+          <h2 id="research-title">Movement is part of <em>good care.</em></h2>
+          <p>Outdoor walks still matter. Research also supports structured, voluntary movement as a useful way to add consistent activity when space, weather, or schedules get tight.</p>
         </div>
-        <ol className="steps">
-          {steps.map(([title, body]) => (
-            <li key={title}>
-              <div><h3>{title}</h3><p>{body}</p></div>
-            </li>
+        <div className="research-grid">
+          {researchFindings.map((finding) => (
+            <article className="research-card" key={finding.title}>
+              <span>{finding.source}</span>
+              <h3>{finding.title}</h3>
+              <p>{finding.body}</p>
+              <a href={finding.href} target="_blank" rel="noreferrer">
+                Read the study <span aria-hidden="true">↗</span>
+              </a>
+            </article>
           ))}
-        </ol>
+        </div>
       </section>
 
       <section className="join section-pad" id="join" aria-labelledby="join-title">

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { BreedCombobox } from "./BreedCombobox";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -85,15 +86,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
         </div>
         <div className="field">
           <label htmlFor={compact ? "breed-footer" : "breed"}>Breed</label>
-          <input
-            id={compact ? "breed-footer" : "breed"}
-            name="breed"
-            type="text"
-            autoComplete="off"
-            placeholder="Golden retriever or mix"
-            maxLength={80}
-            required
-          />
+          <BreedCombobox id={compact ? "breed-footer" : "breed"} />
         </div>
         <div className="field">
           <label htmlFor={compact ? "dog-age-footer" : "dogAge"}>Age <span>(optional)</span></label>
