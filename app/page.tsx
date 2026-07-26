@@ -103,7 +103,6 @@ export default function Home() {
 
       <section className="research section-pad" aria-labelledby="research-title">
         <div className="research-intro">
-          <span className="eyebrow light"><span /> Follow the evidence</span>
           <h2 id="research-title">Movement is part of <em>good care.</em></h2>
         </div>
         <ResearchCarousel />

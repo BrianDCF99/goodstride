@@ -286,13 +286,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .research-intro {
   width: min(100%, 1480px);
   margin: 0 auto clamp(42px, 5vw, 70px);
-  display: grid;
-  grid-template-columns: minmax(130px, .32fr) minmax(0, 1.68fr);
-  gap: clamp(32px, 5vw, 84px);
-  align-items: end;
+  display: flex;
+  justify-content: flex-end;
 }
 .research h2 {
-  margin: 24px 0 0;
+  width: min(100%, 1160px);
+  margin: 0;
   font-size: clamp(46px, 4.75vw, 74px);
 }
 .research h2 em { color: var(--sun); }
@@ -633,7 +632,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .benefit-card-copy { display: flex; flex-direction: column; justify-content: flex-end; }
   .trust { grid-template-columns: 1fr; }
   .trust-image-wrap { min-height: 680px; }
-  .research-intro, .join { grid-template-columns: 1fr; }
+  .join { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {

@@ -31,19 +31,31 @@ export const immediateBenefits = [
 
 export const researchFindings = [
   {
-    source: "Journal of Applied Physiology",
+    source: "Penn Vet Working Dog Center",
+    title: "Treadmill comfort can be built gradually.",
+    body: "Using a voluntary, reward-based protocol that eased back whenever a dog showed stress, seven of eight treadmill-naive dogs became comfortable with land-treadmill movement.",
+    href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8908820/",
+  },
+  {
+    source: "Albert Einstein College of Medicine",
     title: "Repeated treadmill work creates measurable conditioning.",
     body: "After 10–12 weeks of land-treadmill training, dogs showed a lower maximal heart rate during a standardized exercise test and higher skeletal-muscle oxidative enzyme activity.",
     href: "https://pubmed.ncbi.nlm.nih.gov/215585/",
   },
   {
-    source: "Dog Aging Project · 2023",
+    source: "Swedish University of Agricultural Sciences",
+    title: "Consistent exercise can reshape body condition.",
+    body: "In 21 pet dogs, an eight-week jogging and strength program was followed by lower body-condition scores and larger thigh circumference while body weight remained stable.",
+    href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11227157/",
+  },
+  {
+    source: "Dog Aging Project Consortium",
     title: "Regular activity is linked with healthier aging.",
     body: "Among 11,574 older companion dogs, higher physical activity was associated with lower cognitive-dysfunction scores.",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9886770/",
   },
   {
-    source: "Urban welfare study · 2026",
+    source: "University of Namur",
     title: "Access to movement matters in dense neighbourhoods.",
     body: "Observations of 247 dogs in Brussels found greater behavioural variety and more positive behaviours in off-leash zones than in on-leash controls.",
     href: "https://doi.org/10.1080/10888705.2026.2695225",
