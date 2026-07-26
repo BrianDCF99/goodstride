@@ -167,10 +167,6 @@ export function ResearchCarousel() {
       </div>
 
       <div className="research-controls">
-        <div className="research-arrows">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous research finding">←</button>
-          <button type="button" onClick={() => move(1)} aria-label="Next research finding">→</button>
-        </div>
         <div className="research-dots" aria-label="Choose a research finding">
           {researchFindings.map((finding, dotIndex) => (
             <button
@@ -183,9 +179,6 @@ export function ResearchCarousel() {
             />
           ))}
         </div>
-        <span className="research-count" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")} / {String(researchFindings.length).padStart(2, "0")}
-        </span>
       </div>
     </div>
   );
