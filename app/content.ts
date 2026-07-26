@@ -31,7 +31,7 @@ export const immediateBenefits = [
 
 export const researchFindings = [
   {
-    source: "Penn Vet Working Dog Center",
+    source: "Penn Vet Working Dog Center · 2022",
     title: "Treadmill comfort can be built gradually.",
     body: "Using a voluntary, reward-based protocol that eased back whenever a dog showed stress, seven of eight treadmill-naive dogs became comfortable with land-treadmill movement.",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8908820/",
@@ -43,19 +43,19 @@ export const researchFindings = [
     href: "https://pubmed.ncbi.nlm.nih.gov/215585/",
   },
   {
-    source: "Swedish University of Agricultural Sciences",
+    source: "Swedish University of Agricultural Sciences · 2024",
     title: "Consistent exercise can reshape body condition.",
     body: "In 21 pet dogs, an eight-week jogging and strength program was followed by lower body-condition scores and larger thigh circumference while body weight remained stable.",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11227157/",
   },
   {
-    source: "Dog Aging Project Consortium",
+    source: "Dog Aging Project Consortium · 2023",
     title: "Regular activity is linked with healthier aging.",
     body: "Among 11,574 older companion dogs, higher physical activity was associated with lower cognitive-dysfunction scores.",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9886770/",
   },
   {
-    source: "University of Namur",
+    source: "University of Namur · 2026",
     title: "Access to movement matters in dense neighbourhoods.",
     body: "Observations of 247 dogs in Brussels found greater behavioural variety and more positive behaviours in off-leash zones than in on-leash controls.",
     href: "https://doi.org/10.1080/10888705.2026.2695225",
