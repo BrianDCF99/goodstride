@@ -2,8 +2,9 @@ import { getSupabaseAdmin } from "../supabase/admin";
 
 export type WaitlistSignup = {
   email: string;
-  city: string;
   dogName: string;
+  breed: string;
+  dogAge: number | null;
 };
 
 export type WaitlistStoreResult =
@@ -25,8 +26,9 @@ export async function storeWaitlistSignup(
     .upsert(
       {
         email: signup.email,
-        city: signup.city,
-        dog_name: signup.dogName || null,
+        dog_name: signup.dogName,
+        breed: signup.breed,
+        dog_age: signup.dogAge,
         source: "goodstride-landing-page",
       },
       {

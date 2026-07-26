@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { cities } from "./content";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -23,8 +22,9 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: data.get("email"),
-          city: data.get("city"),
           dogName: data.get("dogName"),
+          breed: data.get("breed"),
+          dogAge: data.get("dogAge"),
           company: data.get("company"),
         }),
       });
@@ -72,18 +72,42 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
           />
         </div>
         <div className="field">
-          <label htmlFor={compact ? "city-footer" : "city"}>Your city</label>
-          <select id={compact ? "city-footer" : "city"} name="city" defaultValue="" required>
-            <option value="" disabled>Choose your city</option>
-            {cities.map((city) => <option key={city} value={city}>{city}</option>)}
-          </select>
+          <label htmlFor={compact ? "dog-name-footer" : "dogName"}>Your dog’s name</label>
+          <input
+            id={compact ? "dog-name-footer" : "dogName"}
+            name="dogName"
+            type="text"
+            autoComplete="off"
+            placeholder="Moose, maybe?"
+            maxLength={60}
+            required
+          />
         </div>
-        {!compact && (
-          <div className="field">
-            <label htmlFor="dogName">Your dog’s name <span>(optional)</span></label>
-            <input id="dogName" name="dogName" type="text" autoComplete="off" placeholder="Moose, maybe?" maxLength={60} />
-          </div>
-        )}
+        <div className="field">
+          <label htmlFor={compact ? "breed-footer" : "breed"}>Breed</label>
+          <input
+            id={compact ? "breed-footer" : "breed"}
+            name="breed"
+            type="text"
+            autoComplete="off"
+            placeholder="Golden retriever or mix"
+            maxLength={80}
+            required
+          />
+        </div>
+        <div className="field">
+          <label htmlFor={compact ? "dog-age-footer" : "dogAge"}>Age <span>(optional)</span></label>
+          <input
+            id={compact ? "dog-age-footer" : "dogAge"}
+            name="dogAge"
+            type="number"
+            inputMode="decimal"
+            placeholder="4"
+            min="0"
+            max="40"
+            step="0.1"
+          />
+        </div>
         <div className="honeypot" aria-hidden="true">
           <label htmlFor={compact ? "company-footer" : "company"}>Company</label>
           <input id={compact ? "company-footer" : "company"} name="company" type="text" tabIndex={-1} autoComplete="off" />

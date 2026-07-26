@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://goodstride.city"),
   title: "Goodstride | More movement. Better days.",
   description:
-    "A gentle mobile treadmill experience created for city dogs. Join the Goodstride founding pack.",
+    "A gentle mobile treadmill experience for dogs in the Lower Mainland. Join the Goodstride founding pack.",
   applicationName: "Goodstride",
   icons: { icon: "/favicon.svg" },
   openGraph: {

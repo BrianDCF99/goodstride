@@ -16,7 +16,7 @@ export default function Home() {
       <header className="site-header">
         <Logo />
         <a className="nav-cta" href="#join">
-          Find your city <span aria-hidden="true">↗</span>
+          Join the pack <span aria-hidden="true">↗</span>
         </a>
       </header>
 
@@ -45,7 +45,7 @@ export default function Home() {
       <section className="benefits section-pad" aria-labelledby="benefits-title">
         <div className="benefits-intro">
           <h2 id="benefits-title">Because every dog needs <em>room to move.</em></h2>
-          <p>Rainy week. Busy day. Sore human knees. City life gets in the way. We bring a safe, positive walk to the dogs who need more of it — with patience in every step.</p>
+          <p>Rainy week. Busy day. Sore human knees. Life gets in the way. We bring a safe, positive walk to the dogs who need more of it — with patience in every step.</p>
         </div>
         <div className="benefit-grid">
           {benefits.map((benefit) => (
@@ -111,9 +111,9 @@ export default function Home() {
 
       <section className="join section-pad" id="join" aria-labelledby="join-title">
         <div className="join-copy">
-          <span className="eyebrow"><span /> Coming to your city</span>
+          <span className="eyebrow"><span /> Lower Mainland early access</span>
           <h2 id="join-title">Call dibs for<br /><em>your best friend.</em></h2>
-          <p>Tell us where the van should roll first. Founding pack members get first booking access and an early-paw rate.</p>
+          <p>Tell us about your dog. Founding pack members get first booking access and an early-paw rate.</p>
           <div className="join-dog-note" aria-hidden="true">
             <span>FRESH LEGS</span>
             <span>HAPPY HEART ↓</span>
@@ -131,12 +131,12 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-top">
           <Logo />
-          <p>More movement. Better days.<br />Rolling toward your city.</p>
+          <p>More movement. Better days.<br />Rolling right to you.</p>
           <a href="#join">Join the pack <span aria-hidden="true">↗</span></a>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Goodstride</span>
-          <span>Made for city dogs, with a whole lot of heart.</span>
+          <span>Made for dogs, with a whole lot of heart.</span>
           <a href="mailto:hello@goodstride.city">hello@goodstride.city</a>
         </div>
       </footer>

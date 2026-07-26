@@ -1,16 +1,3 @@
-export const cities = [
-  "New York City",
-  "Los Angeles",
-  "Chicago",
-  "Toronto",
-  "Vancouver",
-  "Seattle",
-  "San Francisco",
-  "Boston",
-  "Austin",
-  "Another city",
-] as const;
-
 export const benefits = [
   {
     title: "Room to really move",

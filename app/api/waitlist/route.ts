@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { storeWaitlistSignup } from "../../../lib/waitlist/store";
-import { cities } from "../../content";
 
 export const runtime = "nodejs";
 
@@ -29,8 +28,9 @@ export async function POST(request: Request) {
 
   try {
     const email = safeText(body.email, 254).toLowerCase();
-    const city = safeText(body.city, 80);
     const dogName = safeText(body.dogName, 60);
+    const breed = safeText(body.breed, 80);
+    const dogAgeText = safeText(body.dogAge, 8);
     const company = safeText(body.company, 100);
 
     if (company) {
@@ -52,11 +52,35 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!cities.includes(city as (typeof cities)[number])) {
+    if (!dogName) {
       return NextResponse.json(
         {
-          code: "INVALID_CITY",
-          message: "Please choose a city.",
+          code: "DOG_NAME_REQUIRED",
+          message: "Please enter your dog’s name.",
+          requestId,
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!breed) {
+      return NextResponse.json(
+        {
+          code: "BREED_REQUIRED",
+          message: "Please enter your dog’s breed or mix.",
+          requestId,
+        },
+        { status: 400 },
+      );
+    }
+
+    const dogAge = dogAgeText ? Number(dogAgeText) : null;
+
+    if (dogAge !== null && (!Number.isFinite(dogAge) || dogAge < 0 || dogAge > 40)) {
+      return NextResponse.json(
+        {
+          code: "INVALID_DOG_AGE",
+          message: "Please enter an age between 0 and 40.",
           requestId,
         },
         { status: 400 },
@@ -65,8 +89,9 @@ export async function POST(request: Request) {
 
     const result = await storeWaitlistSignup({
       email,
-      city,
       dogName,
+      breed,
+      dogAge,
     });
 
     if (result.status === "not_configured") {
