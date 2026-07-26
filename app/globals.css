@@ -640,9 +640,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .site-header { height: 74px; padding: 0 18px; }
   .logo img { width: 188px; }
   .nav-cta { gap: 8px; padding: 7px 8px 7px 15px; font-size: 11px; }
-  .hero { margin: 0 8px; height: 800px; border-radius: 22px; align-items: flex-end; }
+  .hero { margin: 0 8px; height: 640px; border-radius: 22px; align-items: flex-end; }
+  .hero-image,
+  .hero-image-backdrop {
+    object-fit: cover;
+    object-position: 58% bottom;
+    transform: scale(1.25);
+    transform-origin: 58% bottom;
+  }
+  .hero-image-backdrop {
+    filter: blur(24px) saturate(.75);
+  }
   .hero-shade { background: linear-gradient(0deg, rgba(5,32,27,.9) 0%, rgba(5,32,27,.38) 62%, rgba(5,32,27,.05) 100%); }
-  .hero-copy { width: auto; margin: 0; padding: 70px 24px; }
+  .hero-copy { width: auto; margin: 0; padding: 48px 24px; }
   .hero h1 { font-size: clamp(56px, 17vw, 76px); }
   .hero p { font-size: 16px; }
   .section-pad { padding: 86px 22px; }
@@ -657,6 +667,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .benefit-media { min-height: 320px; }
   .benefit-card-copy { min-height: 160px; padding: 26px 24px; }
   .trust-image-wrap { min-height: 530px; }
+  .trust-note {
+    left: max(4px, calc(24px - 5vw));
+    transform: rotate(-3deg) scale(.95);
+    transform-origin: left top;
+  }
   .research-stage { min-height: 460px; }
   .research-dots { justify-content: center; }
   .breed-options { max-height: min(220px, 28dvh); }
