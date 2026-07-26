@@ -303,6 +303,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .research-stage {
   position: relative;
   min-height: clamp(430px, 28vw, 520px);
+  overflow: hidden;
+  border-radius: 24px;
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
@@ -371,6 +373,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .research-card.is-current { z-index: 1; }
 .research-card.is-entering { z-index: 1; }
 .research-card.is-exiting { z-index: 2; pointer-events: none; }
+.research-card.is-gesture-incoming { z-index: 1; }
+.research-card.is-gesture-outgoing { z-index: 2; pointer-events: none; }
 .research-card.is-entering.direction-next { animation: research-enter-next .82s cubic-bezier(.2,.72,.2,1) both; }
 .research-card.is-exiting.direction-next { animation: research-exit-next .82s cubic-bezier(.32,0,.28,1) both; }
 .research-card.is-entering.direction-previous { animation: research-enter-previous .82s cubic-bezier(.2,.72,.2,1) both; }

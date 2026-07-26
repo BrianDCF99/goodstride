@@ -12,8 +12,14 @@ import { researchFindings } from "./content";
 
 const transitionDuration = 820;
 const autoplayDelay = 6200;
+const minimumSettleDuration = 120;
+const maximumSettleDuration = 420;
 
 type Direction = "next" | "previous";
+type DragPreview = {
+  direction: Direction;
+  index: number;
+};
 
 function ResearchCard({
   finding,
@@ -40,12 +46,18 @@ export function ResearchCarousel() {
   const stageRef = useRef<HTMLDivElement>(null);
   const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragStartRef = useRef(0);
+  const dragOffsetRef = useRef(0);
+  const dragPreviewRef = useRef<DragPreview | null>(null);
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<Direction>("next");
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [isSettlingDrag, setIsSettlingDrag] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
+  const [dragPreview, setDragPreview] = useState<DragPreview | null>(null);
+  const [gestureWidth, setGestureWidth] = useState(1);
+  const [settleDuration, setSettleDuration] = useState(minimumSettleDuration);
   const [isHovering, setIsHovering] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -63,7 +75,7 @@ export function ResearchCarousel() {
   }, []);
 
   const showSlide = useCallback((nextIndex: number, nextDirection: Direction) => {
-    if (isTransitioning || nextIndex === index) return;
+    if (isTransitioning || isSettlingDrag || nextIndex === index) return;
 
     if (prefersReducedMotion) {
       setIndex(nextIndex);
@@ -81,7 +93,7 @@ export function ResearchCarousel() {
       setPreviousIndex(null);
       setIsTransitioning(false);
     }, transitionDuration);
-  }, [index, isTransitioning, prefersReducedMotion]);
+  }, [index, isSettlingDrag, isTransitioning, prefersReducedMotion]);
 
   const move = useCallback((step: number) => {
     const nextIndex = (index + step + researchFindings.length) % researchFindings.length;
@@ -89,18 +101,22 @@ export function ResearchCarousel() {
   }, [index, showSlide]);
 
   useEffect(() => {
-    if (prefersReducedMotion || isHovering || isFocused || isDragging || isTransitioning) {
+    if (prefersReducedMotion || isHovering || isFocused || isDragging || isSettlingDrag || isTransitioning) {
       return;
     }
 
     const timer = window.setTimeout(() => move(1), autoplayDelay);
     return () => window.clearTimeout(timer);
-  }, [index, isDragging, isFocused, isHovering, isTransitioning, move, prefersReducedMotion]);
+  }, [index, isDragging, isFocused, isHovering, isSettlingDrag, isTransitioning, move, prefersReducedMotion]);
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (isTransitioning || (event.target as HTMLElement).closest("a, button")) return;
+    if (isTransitioning || isSettlingDrag || (event.target as HTMLElement).closest("a, button")) return;
     dragStartRef.current = event.clientX;
+    dragOffsetRef.current = 0;
+    dragPreviewRef.current = null;
+    setGestureWidth(stageRef.current?.offsetWidth || 1);
     setDragOffset(0);
+    setDragPreview(null);
     setIsDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
   }
@@ -108,25 +124,83 @@ export function ResearchCarousel() {
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     if (!isDragging) return;
     const width = stageRef.current?.offsetWidth || 1;
-    const nextOffset = Math.max(-width * .45, Math.min(width * .45, event.clientX - dragStartRef.current));
+    setGestureWidth(width);
+    const nextOffset = Math.max(-width * .96, Math.min(width * .96, event.clientX - dragStartRef.current));
+    const nextDirection: Direction = nextOffset < 0 ? "next" : "previous";
+    const step = nextDirection === "next" ? 1 : -1;
+
+    if (Math.abs(nextOffset) > 2) {
+      const nextPreview = {
+        direction: nextDirection,
+        index: (index + step + researchFindings.length) % researchFindings.length,
+      };
+      dragPreviewRef.current = nextPreview;
+      setDragPreview(nextPreview);
+    } else {
+      dragPreviewRef.current = null;
+      setDragPreview(null);
+    }
+
+    dragOffsetRef.current = nextOffset;
     setDragOffset(nextOffset);
   }
 
-  function finishDrag(event: PointerEvent<HTMLDivElement>) {
+  function finishDrag(event: PointerEvent<HTMLDivElement>, forceCancel = false) {
     if (!isDragging) return;
     const width = stageRef.current?.offsetWidth || 1;
-    const shouldMove = Math.abs(dragOffset) > Math.min(90, width * .14);
+    const activeOffset = dragOffsetRef.current;
+    const activePreview = dragPreviewRef.current;
+    const progress = Math.min(1, Math.abs(activeOffset) / width);
+    const shouldMove = !forceCancel && activePreview !== null
+      && Math.abs(activeOffset) > Math.min(90, width * .14);
+    const targetOffset = shouldMove
+      ? (activePreview.direction === "next" ? -width : width)
+      : 0;
+    const remainingProgress = shouldMove ? 1 - progress : progress;
+    const nextSettleDuration = Math.round(
+      minimumSettleDuration
+      + remainingProgress * (maximumSettleDuration - minimumSettleDuration),
+    );
+
     setIsDragging(false);
-    setDragOffset(0);
+    setIsSettlingDrag(true);
+    setSettleDuration(nextSettleDuration);
+    setDragOffset(targetOffset);
 
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
 
-    if (shouldMove) move(dragOffset < 0 ? 1 : -1);
+    if (!activePreview || Math.abs(activeOffset) <= 2 || prefersReducedMotion) {
+      if (shouldMove && activePreview) setIndex(activePreview.index);
+      dragOffsetRef.current = 0;
+      dragPreviewRef.current = null;
+      setDragOffset(0);
+      setDragPreview(null);
+      setIsSettlingDrag(false);
+      return;
+    }
+
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(() => {
+      if (shouldMove) setIndex(activePreview.index);
+      dragOffsetRef.current = 0;
+      dragPreviewRef.current = null;
+      setDragOffset(0);
+      setDragPreview(null);
+      setIsSettlingDrag(false);
+    }, nextSettleDuration);
   }
 
-  const dragOpacity = Math.max(.45, 1 - Math.abs(dragOffset) / 420);
+  const dragProgress = Math.min(1, Math.abs(dragOffset) / gestureWidth);
+  const outgoingOpacity = Math.cos(dragProgress * Math.PI / 2);
+  const incomingOpacity = Math.sin(dragProgress * Math.PI / 2);
+  const gestureTransition = isSettlingDrag
+    ? `transform ${settleDuration}ms cubic-bezier(.2,.72,.2,1), opacity ${settleDuration}ms cubic-bezier(.2,.72,.2,1)`
+    : "none";
+  const incomingOffset = dragPreview
+    ? dragOffset + (dragPreview.direction === "next" ? gestureWidth : -gestureWidth)
+    : 0;
 
   return (
     <div
@@ -147,23 +221,43 @@ export function ResearchCarousel() {
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}
-        onPointerCancel={finishDrag}
+        onPointerCancel={(event) => finishDrag(event, true)}
       >
-        {previousIndex !== null && (
-          <ResearchCard
-            finding={researchFindings[previousIndex]}
-            className={`is-exiting direction-${direction}`}
-          />
+        {dragPreview ? (
+          <>
+            <ResearchCard
+              finding={researchFindings[index]}
+              className="is-gesture-outgoing"
+              style={{
+                opacity: outgoingOpacity,
+                transform: `translate3d(${dragOffset}px, 0, 0)`,
+                transition: gestureTransition,
+              }}
+            />
+            <ResearchCard
+              finding={researchFindings[dragPreview.index]}
+              className="is-gesture-incoming"
+              style={{
+                opacity: incomingOpacity,
+                transform: `translate3d(${incomingOffset}px, 0, 0)`,
+                transition: gestureTransition,
+              }}
+            />
+          </>
+        ) : (
+          <>
+            {previousIndex !== null && (
+              <ResearchCard
+                finding={researchFindings[previousIndex]}
+                className={`is-exiting direction-${direction}`}
+              />
+            )}
+            <ResearchCard
+              finding={researchFindings[index]}
+              className={isTransitioning ? `is-entering direction-${direction}` : "is-current"}
+            />
+          </>
         )}
-        <ResearchCard
-          finding={researchFindings[index]}
-          className={isTransitioning ? `is-entering direction-${direction}` : "is-current"}
-          style={isDragging ? {
-            opacity: dragOpacity,
-            transform: `translateX(${dragOffset}px)`,
-            transition: "none",
-          } : undefined}
-        />
       </div>
 
       <div className="research-controls">
