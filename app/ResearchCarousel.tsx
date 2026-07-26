@@ -10,7 +10,7 @@ import {
 } from "react";
 import { researchFindings } from "./content";
 
-const transitionDuration = 650;
+const transitionDuration = 820;
 const autoplayDelay = 6200;
 
 type Direction = "next" | "previous";

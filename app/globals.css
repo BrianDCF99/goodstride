@@ -369,27 +369,35 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-underline-offset: 5px;
 }
 .research-card.is-current { z-index: 1; }
-.research-card.is-entering { z-index: 2; }
-.research-card.is-exiting { z-index: 1; pointer-events: none; }
-.research-card.is-entering.direction-next { animation: research-enter-next .65s cubic-bezier(.22,.72,.22,1) both; }
-.research-card.is-exiting.direction-next { animation: research-exit-next .65s cubic-bezier(.22,.72,.22,1) both; }
-.research-card.is-entering.direction-previous { animation: research-enter-previous .65s cubic-bezier(.22,.72,.22,1) both; }
-.research-card.is-exiting.direction-previous { animation: research-exit-previous .65s cubic-bezier(.22,.72,.22,1) both; }
+.research-card.is-entering { z-index: 1; }
+.research-card.is-exiting { z-index: 2; pointer-events: none; }
+.research-card.is-entering.direction-next { animation: research-enter-next .82s cubic-bezier(.2,.72,.2,1) both; }
+.research-card.is-exiting.direction-next { animation: research-exit-next .82s cubic-bezier(.32,0,.28,1) both; }
+.research-card.is-entering.direction-previous { animation: research-enter-previous .82s cubic-bezier(.2,.72,.2,1) both; }
+.research-card.is-exiting.direction-previous { animation: research-exit-previous .82s cubic-bezier(.32,0,.28,1) both; }
 @keyframes research-enter-next {
-  from { opacity: 0; transform: translateX(11%); }
-  to { opacity: 1; transform: translateX(0); }
+  0% { opacity: 0; transform: translate3d(16%, 0, 0) scale(.992); }
+  28% { opacity: .12; }
+  68% { opacity: .78; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes research-exit-next {
-  from { opacity: 1; transform: translateX(0); }
-  to { opacity: 0; transform: translateX(-11%); }
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  34% { opacity: .82; }
+  72% { opacity: .2; }
+  100% { opacity: 0; transform: translate3d(-16%, 0, 0) scale(.992); }
 }
 @keyframes research-enter-previous {
-  from { opacity: 0; transform: translateX(-11%); }
-  to { opacity: 1; transform: translateX(0); }
+  0% { opacity: 0; transform: translate3d(-16%, 0, 0) scale(.992); }
+  28% { opacity: .12; }
+  68% { opacity: .78; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes research-exit-previous {
-  from { opacity: 1; transform: translateX(0); }
-  to { opacity: 0; transform: translateX(11%); }
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  34% { opacity: .82; }
+  72% { opacity: .2; }
+  100% { opacity: 0; transform: translate3d(16%, 0, 0) scale(.992); }
 }
 .research-controls {
   margin-top: 26px;
