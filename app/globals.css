@@ -207,34 +207,30 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .benefit-card {
   position: relative;
-  min-height: 440px;
-  padding: 32px;
+  min-height: 560px;
   border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--cream);
+}
+.benefit-media {
+  position: relative;
+  min-height: 360px;
   overflow: hidden;
 }
-.benefit-card.sage { background: var(--sage); }
-.benefit-card.sun { background: var(--sun); }
-.benefit-card.coral { color: white; background: var(--coral); }
-.benefit-number {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  font-size: 12px;
-  font-weight: 800;
+.benefit-image {
+  object-fit: cover;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
 }
-.benefit-icon { display: grid; place-items: center; min-height: 230px; }
-.benefit-icon svg {
-  width: 150px;
-  height: 150px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.benefit-card:hover .benefit-image { transform: scale(1.025); }
+.benefit-card-copy {
+  min-height: 176px;
+  padding: 30px 28px;
 }
+.benefit-card.sage .benefit-card-copy { background: var(--sage); }
+.benefit-card.sun .benefit-card-copy { background: var(--sun); }
+.benefit-card.coral .benefit-card-copy { color: white; background: var(--coral); }
 .benefit-card h3 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.03em; }
 .benefit-card p { margin: 0; max-width: 330px; font-size: 14px; line-height: 1.65; opacity: .78; }
 
@@ -270,11 +266,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .trust-signals div {
   padding: 19px 0;
   border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 55px 1fr;
+  display: flex;
+  gap: 18px;
   align-items: center;
 }
-.trust-signals span { font-size: 11px; font-weight: 800; color: var(--coral); }
+.trust-signals div::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--coral);
+}
 .trust-signals strong { font-size: 15px; }
 .trust-copy .health-note {
   padding: 17px 18px;
@@ -296,12 +299,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
 .steps li {
   min-height: 150px;
+  padding: 34px 0;
   border-bottom: 1px solid rgba(255,255,255,.2);
-  display: grid;
-  grid-template-columns: 75px 1fr;
+  display: flex;
   align-items: center;
 }
-.steps > li > span { align-self: start; padding-top: 38px; color: var(--coral); font-size: 11px; font-weight: 800; }
 .steps h3 { margin: 0 0 9px; font-size: 20px; }
 .steps p { margin: 0; max-width: 430px; color: rgba(255,255,255,.64); font-size: 14px; line-height: 1.6; }
 
@@ -343,7 +345,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-weight: 800;
   letter-spacing: .15em;
 }
-.join-card-top strong { color: var(--coral); }
+.join-card-top span:last-child { color: var(--coral); }
 .form-grid { display: grid; gap: 17px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label {
@@ -442,8 +444,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .section-heading { flex-direction: column; gap: 50px; }
   .section-heading h2 { text-align: left; }
   .benefit-grid { grid-template-columns: 1fr; }
-  .benefit-card { min-height: 300px; flex-direction: row; align-items: flex-end; }
-  .benefit-icon { min-height: auto; }
+  .benefit-card {
+    min-height: 360px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+    grid-template-rows: 1fr;
+  }
+  .benefit-media { min-height: 360px; }
+  .benefit-card-copy { display: flex; flex-direction: column; justify-content: flex-end; }
   .trust { grid-template-columns: 1fr; }
   .trust-image-wrap { min-height: 680px; }
   .how, .join { grid-template-columns: 1fr; }
@@ -464,12 +471,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .section-pad { padding: 86px 22px; }
   .manifesto-copy h2, .section-heading h2, .trust h2, .how h2, .join h2 { font-size: clamp(48px, 15vw, 64px); }
   .manifesto-copy p, .trust-copy > p, .join-copy > p { font-size: 16px; }
-  .benefit-card { min-height: 350px; padding: 25px; flex-direction: column; align-items: stretch; }
-  .benefit-icon { min-height: 200px; }
-  .benefit-icon svg { width: 130px; height: 130px; }
+  .benefit-card {
+    min-height: 500px;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(320px, 1fr) auto;
+  }
+  .benefit-media { min-height: 320px; }
+  .benefit-card-copy { min-height: 160px; padding: 26px 24px; }
   .trust-image-wrap { min-height: 530px; }
   .how { gap: 40px; }
-  .steps li { grid-template-columns: 48px 1fr; min-height: 135px; }
+  .steps li { min-height: 135px; }
   .join-card { padding: 26px 20px; }
   .footer-top, .footer-bottom { grid-template-columns: 1fr; gap: 28px; }
   .footer-top { align-items: flex-start; }

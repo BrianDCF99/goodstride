@@ -41,5 +41,8 @@ For Sites production, set the same two variables in the site’s runtime environ
 
 - `public/images/goodstride-hero.webp`
 - `public/images/goodstride-trust.webp`
+- `public/images/goodstride-every-dog.webp`
+- `public/images/goodstride-senior-care.webp`
+- `public/images/goodstride-doorstep.webp`
 - `public/brand/goodstride-logo.svg`
 - `public/brand/goodstride-mark.svg`

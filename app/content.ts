@@ -13,27 +13,30 @@ export const cities = [
 
 export const benefits = [
   {
-    number: "01",
     title: "Room to really move",
-    body: "A wide, low-entry treadmill made for big bodies and easy strides.",
+    body: "A wide, low-entry treadmill with space for comfortable, natural strides.",
     tone: "sage",
+    image: "/images/goodstride-every-dog.webp",
+    alt: "A small beagle mix walking comfortably with a Goodstride handler nearby",
   },
   {
-    number: "02",
     title: "Patient by design",
     body: "Slow introductions. Gentle guidance. Their comfort sets the pace.",
     tone: "sun",
+    image: "/images/goodstride-senior-care.webp",
+    alt: "A senior golden retriever enjoying water after a gentle movement session",
   },
   {
-    number: "03",
     title: "Right outside",
     body: "Consistent movement, whatever the weather or your schedule.",
     tone: "coral",
+    image: "/images/goodstride-doorstep.webp",
+    alt: "A medium-sized dog walking up a safe ramp into the Goodstride van",
   },
 ] as const;
 
 export const steps = [
   ["We roll up", "A calm, climate-controlled space arrives close to home."],
   ["They ease in", "Every first visit starts with sniffing, treats, and trust."],
-  ["Big happy exhale", "A guided walk, a cool-down, then back to their person."],
+  ["Happy exhale", "A guided walk, a cool-down, then back to their person."],
 ] as const;

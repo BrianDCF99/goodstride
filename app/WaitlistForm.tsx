@@ -80,7 +80,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
         </div>
         {!compact && (
           <div className="field">
-            <label htmlFor="dogName">Big dog’s name <span>(optional)</span></label>
+            <label htmlFor="dogName">Your dog’s name <span>(optional)</span></label>
             <input id="dogName" name="dogName" type="text" autoComplete="off" placeholder="Moose, maybe?" maxLength={60} />
           </div>
         )}
