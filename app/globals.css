@@ -99,14 +99,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: var(--coral);
 }
 .eyebrow.light { color: rgba(255, 255, 255, .82); }
-.hero h1, .section-heading h2, .manifesto h2, .trust h2, .how h2, .join h2 {
+.hero h1, .benefits-intro h2, .trust h2, .how h2, .join h2 {
   margin: 25px 0;
   font-size: clamp(62px, 8vw, 124px);
   font-weight: 700;
   line-height: .86;
   letter-spacing: -.072em;
 }
-.hero h1 em, .section-heading h2 em, .manifesto h2 em, .trust h2 em, .how h2 em, .join h2 em {
+.hero h1 em, .benefits-intro h2 em, .trust h2 em, .how h2 em, .join h2 em {
   color: var(--sun);
   font-family: var(--display);
   font-weight: 600;
@@ -167,20 +167,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-stamp strong { font-family: var(--display); font-size: 25px; font-style: italic; }
 
 .section-pad { padding: clamp(96px, 11vw, 170px) clamp(24px, 8vw, 130px); }
-.manifesto {
-  display: grid;
-  grid-template-columns: .72fr 1.6fr;
-  gap: clamp(40px, 10vw, 170px);
-  align-items: start;
-}
-.manifesto-kicker { display: flex; flex-direction: column; align-items: flex-start; gap: 80px; }
-.heart-paw { width: 110px; transform: rotate(-8deg); }
-.manifesto-copy h2 {
-  margin-top: 0;
-  font-size: clamp(50px, 6.1vw, 94px);
-}
-.manifesto-copy h2 em, .trust h2 em, .join h2 em { color: var(--coral); }
-.manifesto-copy p, .trust-copy > p, .join-copy > p {
+.benefits-intro h2 em, .trust h2 em, .join h2 em { color: var(--coral); }
+.benefits-intro p, .trust-copy > p, .join-copy > p {
   max-width: 700px;
   font-size: clamp(17px, 1.7vw, 22px);
   line-height: 1.7;
@@ -188,18 +176,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .benefits { background: var(--paper); }
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 70px;
+.benefits-intro {
+  max-width: 1120px;
+  margin: 0 auto clamp(56px, 7vw, 96px);
 }
-.section-heading h2 {
-  margin: 0;
-  font-size: clamp(52px, 6.6vw, 100px);
-  text-align: right;
-}
-.section-heading h2 em { color: var(--ink); }
+.benefits-intro h2 { margin: 0 0 28px; font-size: clamp(52px, 6.6vw, 100px); }
+.benefits-intro p { margin: 0; }
 .benefit-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -438,11 +420,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero { min-height: 780px; }
   .hero-image { object-position: 62% 50%; }
   .hero-copy { width: 75%; margin-left: 45px; }
-  .manifesto { grid-template-columns: 1fr; gap: 50px; }
-  .manifesto-kicker { flex-direction: row; justify-content: space-between; align-items: center; }
-  .heart-paw { width: 80px; }
-  .section-heading { flex-direction: column; gap: 50px; }
-  .section-heading h2 { text-align: left; }
   .benefit-grid { grid-template-columns: 1fr; }
   .benefit-card {
     min-height: 360px;
@@ -469,8 +446,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-stamp { right: 18px; top: 22px; bottom: auto; width: 88px; height: 88px; }
   .hero-stamp strong { font-size: 20px; }
   .section-pad { padding: 86px 22px; }
-  .manifesto-copy h2, .section-heading h2, .trust h2, .how h2, .join h2 { font-size: clamp(48px, 15vw, 64px); }
-  .manifesto-copy p, .trust-copy > p, .join-copy > p { font-size: 16px; }
+  .benefits-intro h2, .trust h2, .how h2, .join h2 { font-size: clamp(48px, 15vw, 64px); }
+  .benefits-intro p, .trust-copy > p, .join-copy > p { font-size: 16px; }
   .benefit-card {
     min-height: 500px;
     grid-template-columns: 1fr;

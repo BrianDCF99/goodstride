@@ -10,19 +10,6 @@ function Logo() {
   );
 }
 
-function HeartPaw() {
-  return (
-    <svg className="heart-paw" viewBox="0 0 120 120" role="img" aria-label="Made with care for every dog">
-      <path d="M60 100C50 91 20 71 20 43C20 28 31 20 43 20C51 20 57 24 60 30C63 24 69 20 77 20C89 20 100 28 100 43C100 71 70 91 60 100Z" fill="#EF745F"/>
-      <ellipse cx="60" cy="63" rx="15" ry="12" fill="#F7F3EA"/>
-      <circle cx="43" cy="48" r="6" fill="#F7F3EA"/>
-      <circle cx="54" cy="41" r="6" fill="#F7F3EA"/>
-      <circle cx="67" cy="41" r="6" fill="#F7F3EA"/>
-      <circle cx="78" cy="48" r="6" fill="#F7F3EA"/>
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <main id="top">
@@ -55,21 +42,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto section-pad">
-        <div className="manifesto-kicker">
-          <span className="eyebrow"><span /> Why Goodstride</span>
-          <HeartPaw />
-        </div>
-        <div className="manifesto-copy">
-          <h2>Because every dog needs <em>room to move.</em></h2>
-          <p>Rainy week. Busy day. Sore human knees. City life gets in the way. We bring a safe, positive walk to the dogs who need more of it — with patience in every step.</p>
-        </div>
-      </section>
-
       <section className="benefits section-pad" aria-labelledby="benefits-title">
-        <div className="section-heading">
-          <span className="eyebrow"><span /> Built around real dogs</span>
-          <h2 id="benefits-title">More wag.<br /><em>Less worry.</em></h2>
+        <div className="benefits-intro">
+          <h2 id="benefits-title">Because every dog needs <em>room to move.</em></h2>
+          <p>Rainy week. Busy day. Sore human knees. City life gets in the way. We bring a safe, positive walk to the dogs who need more of it — with patience in every step.</p>
         </div>
         <div className="benefit-grid">
           {benefits.map((benefit) => (
