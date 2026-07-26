@@ -31,7 +31,7 @@ export const immediateBenefits = [
 
 export const researchFindings = [
   {
-    source: "Journal of Applied Physiology · 1978",
+    source: "Journal of Applied Physiology",
     title: "Repeated treadmill work creates measurable conditioning.",
     body: "After 10–12 weeks of land-treadmill training, dogs showed a lower maximal heart rate during a standardized exercise test and higher skeletal-muscle oxidative enzyme activity.",
     href: "https://pubmed.ncbi.nlm.nih.gov/215585/",
