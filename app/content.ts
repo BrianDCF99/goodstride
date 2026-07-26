@@ -10,7 +10,7 @@ export const benefits = [
     title: "Patient by design",
     body: "Slow introductions. Gentle guidance. Their comfort sets the pace.",
     tone: "sun",
-    image: "/images/goodstride-senior-care.webp",
+    image: "/images/goodstride-senior-care-v2.webp",
     alt: "A senior golden retriever enjoying water after a gentle movement session",
   },
   {
