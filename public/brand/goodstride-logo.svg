@@ -1,6 +1,22 @@
-<svg width="272" height="64" viewBox="0 0 272 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M51.5 14.9C45.6 8.8 37.3 5 28.2 5C13.2 5 5 15.8 5 28.7C5 43 15.9 54.5 31 54.5C39.9 54.5 48.4 50.8 54.8 44.3" stroke="#173F35" stroke-width="9" stroke-linecap="round"/>
-  <path d="M55 31.8H35.2C30.9 31.8 27.5 35.2 27.5 39.5V57" stroke="#EF745F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="18" cy="21" r="4" fill="#F4B63F"/>
-  <text x="76" y="43" fill="#173F35" font-family="Avenir Next, Manrope, Arial, sans-serif" font-size="35" font-weight="750" letter-spacing="-1.8">goodstride</text>
+<svg width="320" height="72" viewBox="0 0 320 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 13C7 9.7 9.7 7 13 7H39C42.5 7 45.7 9 47.2 12.1L53.1 23.7C54.3 26 55 28.6 55 31.2V43H7V13Z" fill="#F7F3EA" stroke="#173F35" stroke-width="3.2"/>
+    <path d="M41.5 12.5V24.5H50.8L45.3 13.6C44.6 12.2 43.2 11.3 41.7 11.3" fill="#CBD9C4" stroke="#173F35" stroke-width="2.6"/>
+    <path d="M13 36.5H45" stroke="#EF745F" stroke-width="3"/>
+    <circle cx="15.5" cy="36.5" r="2.3" fill="#F4B63F" stroke="#173F35" stroke-width="1.4"/>
+    <circle cx="42.5" cy="36.5" r="2.3" fill="#F4B63F" stroke="#173F35" stroke-width="1.4"/>
+    <path d="M18 27.5C20 23.9 24.1 22 28.7 22H32.5C35.3 22 37.5 24.2 37.5 27V30.5H19.2" fill="#173F35"/>
+    <circle cx="39.5" cy="21.5" r="5.2" fill="#173F35"/>
+    <path d="M40.3 17.5C43.4 16.2 46 18.1 45 21.1C44.4 22.8 42.6 23.7 41 23" fill="#173F35"/>
+    <path d="M19.2 29.5V34M32.5 29.5V34" stroke="#173F35" stroke-width="2.8"/>
+    <path d="M18.5 24.5C14 24.5 12.8 21.4 14.4 19" stroke="#173F35" stroke-width="2.8"/>
+    <circle cx="17" cy="47.5" r="5" fill="#173F35"/>
+    <circle cx="45" cy="47.5" r="5" fill="#173F35"/>
+    <circle cx="17" cy="47.5" r="2" fill="#F4B63F"/>
+    <circle cx="45" cy="47.5" r="2" fill="#F4B63F"/>
+  </g>
+  <text x="72" y="39" font-family="Avenir Next, Manrope, Arial, sans-serif" font-size="35" font-weight="800" letter-spacing="-1.8">
+    <tspan fill="#173F35">good</tspan><tspan fill="#EF745F">stride</tspan>
+  </text>
+  <text x="74" y="57" fill="#173F35" fill-opacity=".72" font-family="Avenir Next, Manrope, Arial, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.55">MOBILE DOG MOVEMENT</text>
 </svg>

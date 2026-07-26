@@ -5,7 +5,7 @@ import { WaitlistForm } from "./WaitlistForm";
 function Logo() {
   return (
     <a className="logo" href="#top" aria-label="Goodstride home">
-      <Image src="/brand/goodstride-logo.svg" width={272} height={64} alt="Goodstride" priority />
+      <Image src="/brand/goodstride-logo.svg" width={320} height={72} alt="Goodstride — mobile dog movement" priority />
     </a>
   );
 }
@@ -35,16 +35,11 @@ export default function Home() {
           <p>The gentle, roomy dog treadmill that rolls right to your neighborhood.</p>
           <a className="hero-button" href="#join">Save my spot <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="hero-stamp" aria-hidden="true">
-          <span>MADE FOR</span>
-          <strong>EVERY</strong>
-          <span>GOOD DOGS</span>
-        </div>
       </section>
 
       <section className="benefits section-pad" aria-labelledby="benefits-title">
         <div className="benefits-intro">
-          <h2 id="benefits-title">Because every dog needs <em>room to move.</em></h2>
+          <h2 id="benefits-title">Because every dog needs<br /><em>room to move.</em></h2>
           <p>Rainy week. Busy day. Sore human knees. Life gets in the way. We bring a safe, positive walk to the dogs who need more of it — with patience in every step.</p>
         </div>
         <div className="benefit-grid">
@@ -91,7 +86,6 @@ export default function Home() {
             <div><strong>One dog at a time</strong></div>
             <div><strong>Human within reach</strong></div>
           </div>
-          <p className="health-note"><strong>Movement, not medicine.</strong> Goodstride supports everyday activity and enrichment. We’ll always encourage you to follow your veterinarian’s guidance for your dog.</p>
         </div>
       </section>
 
