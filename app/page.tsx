@@ -44,7 +44,6 @@ export default function Home() {
         />
         <div className="hero-shade" />
         <div className="hero-copy">
-          <span className="eyebrow light"><span /> A mobile movement club for city dogs</span>
           <h1 id="hero-title">More movement.<br /><em>Better days.</em></h1>
           <p>The gentle, roomy dog treadmill that rolls right to your neighborhood.</p>
           <a className="hero-button" href="#join">Save my spot <span aria-hidden="true">↗</span></a>
