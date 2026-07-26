@@ -31,21 +31,15 @@ export const immediateBenefits = [
 
 export const researchFindings = [
   {
-    source: "JAVMA · 2016",
-    title: "Controlled exercise can protect lean mass.",
-    body: "In overweight dogs, a 12-week plan that included land and underwater treadmill sessions preserved lean body mass while the diet-only group lost it.",
-    href: "https://pubmed.ncbi.nlm.nih.gov/26720083/",
-  },
-  {
-    source: "Penn Vet · 2022",
-    title: "Treadmill comfort can be built gradually.",
-    body: "Seven of eight treadmill-naïve working dogs completed a voluntary acclimation protocol that progressed only while each dog remained comfortable.",
-    href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8908820/",
+    source: "Journal of Applied Physiology · 1978",
+    title: "Repeated treadmill work creates measurable conditioning.",
+    body: "After 10–12 weeks of land-treadmill training, dogs showed a lower maximal heart rate during a standardized exercise test and higher skeletal-muscle oxidative enzyme activity.",
+    href: "https://pubmed.ncbi.nlm.nih.gov/215585/",
   },
   {
     source: "Dog Aging Project · 2023",
     title: "Regular activity is linked with healthier aging.",
-    body: "Among 11,574 older companion dogs, higher physical activity was associated with lower cognitive-dysfunction scores. The study was observational, not proof of cause.",
+    body: "Among 11,574 older companion dogs, higher physical activity was associated with lower cognitive-dysfunction scores.",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9886770/",
   },
   {

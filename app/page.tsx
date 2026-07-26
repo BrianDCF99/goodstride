@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { benefits, immediateBenefits, researchFindings } from "./content";
+import { benefits, immediateBenefits } from "./content";
+import { ResearchCarousel } from "./ResearchCarousel";
 import { WaitlistForm } from "./WaitlistForm";
 
 function Logo() {
@@ -104,20 +105,8 @@ export default function Home() {
         <div className="research-intro">
           <span className="eyebrow light"><span /> Follow the evidence</span>
           <h2 id="research-title">Movement is part of <em>good care.</em></h2>
-          <p>Outdoor walks still matter. Research also supports structured, voluntary movement as a useful way to add consistent activity when space, weather, or schedules get tight.</p>
         </div>
-        <div className="research-grid">
-          {researchFindings.map((finding) => (
-            <article className="research-card" key={finding.title}>
-              <span>{finding.source}</span>
-              <h3>{finding.title}</h3>
-              <p>{finding.body}</p>
-              <a href={finding.href} target="_blank" rel="noreferrer">
-                Read the study <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          ))}
-        </div>
+        <ResearchCarousel />
       </section>
 
       <section className="join section-pad" id="join" aria-labelledby="join-title">
