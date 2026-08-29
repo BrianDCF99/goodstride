@@ -29,6 +29,8 @@ export const immediateBenefits = [
   "A calmer, happier dog",
 ] as const;
 
+export const strideWords = ["Sniff", "Stretch", "Stride", "Settle", "Repeat"] as const;
+
 export const researchFindings = [
   {
     source: "Penn Vet Working Dog Center · 2022",

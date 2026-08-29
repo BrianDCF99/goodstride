@@ -106,7 +106,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
           <input id={compact ? "company-footer" : "company"} name="company" type="text" tabIndex={-1} autoComplete="off" />
         </div>
       </div>
-      <button className="primary-button" type="submit" disabled={state === "loading"}>
+      <button className="primary-button" type="submit" disabled={state === "loading"} data-magnetic>
         <span>{state === "loading" ? "Saving your spot…" : "Join the founding pack"}</span>
         <span className="button-arrow" aria-hidden="true">↗</span>
       </button>
